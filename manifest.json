@@ -1,0 +1,12 @@
+
+{
+  "name": "MEHAR CHANNELS",
+  "short_name": "MEHAR",
+  "description": "Discover and follow WhatsApp channels.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fc",
+  "theme_color": "#101c35"
+}

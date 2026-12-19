@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c35">
+  <meta name="description" content="Discover and follow amazing WhatsApp channels.">
+  <title>MEHAR CHANNELS</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">M</div>
+    <div>
+      <h2>MEHAR CHANNELS</h2>
+      <small>Discover • Explore • Follow</small>
+    </div>
+  </div>
+  <button class="admin-btn" onclick="openAdmin()">Admin</button>
+</header>
+
+<main>
+
+  <section id="home" class="page active">
+    <div class="hero">
+      <span class="hero-tag">WELCOME TO MEHAR CHANNELS</span>
+      <h1>Discover Your<br><span>Favourite Channels</span></h1>
+      <p>Explore amazing WhatsApp channels in one place.</p>
+      <button onclick="showPage('channels')" class="primary-btn">Explore Channels →</button>
+    </div>
+
+    <div class="section-heading">
+      <h2>Popular Channels</h2>
+      <button onclick="showPage('channels')">View All</button>
+    </div>
+    <div id="homeChannels" class="channel-grid"></div>
+  </section>
+
+  <section id="channels" class="page">
+    <div class="page-heading">
+      <h1>Explore Channels</h1>
+      <p>Find channels you love.</p>
+    </div>
+
+    <input type="search" id="searchInput" placeholder="Search channels..." oninput="renderChannels()">
+    <div id="categoryFilters" class="filter-list"></div>
+    <div id="allChannels" class="channel-grid"></div>
+  </section>
+
+  <section id="upload" class="page">
+    <div class="page-heading">
+      <h1>Submit Your Channel</h1>
+      <p>Share your WhatsApp channel with everyone.</p>
+    </div>
+
+    <form id="uploadForm">
+      <label>Channel Name</label>
+      <input type="text" id="channelName" placeholder="Enter channel name" required>
+
+      <label>WhatsApp Channel Link</label>
+      <input type="url" id="channelLink" placeholder="https://whatsapp.com/channel/..." required>
+
+      <label>Select Category</label>
+      <select id="channelCategory" required>
+        <option value="">Choose Category</option>
+      </select>
+
+      <label>Description</label>
+      <textarea id="channelDescription" placeholder="Write about your channel..."></textarea>
+
+      <button type="submit" class="primary-btn full-btn">Submit Channel</button>
+    </form>
+
+    <p class="note">Your channel will remain pending until admin approval.</p>
+  </section>
+
+  <section id="categories" class="page">
+    <div class="page-heading">
+      <h1>Categories</h1>
+      <p>Explore channels by category.</p>
+    </div>
+    <div id="categoriesGrid" class="categories-grid"></div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="page-heading">
+      <h1>Admin Dashboard</h1>
+      <p>Manage submitted channels.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><strong id="totalCount">0</strong><span>Total</span></div>
+      <div class="stat-card"><strong id="pendingCount">0</strong><span>Pending</span></div>
+      <div class="stat-card"><strong id="approvedCount">0</strong><span>Approved</span></div>
+    </div>
+
+    <div class="section-heading"><h2>Submitted Channels</h2></div>
+    <div id="adminChannels" class="admin-list"></div>
+    <button onclick="logo
+      utAdmin()" class="logout-btn">Logout Admin</button>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('home',this)">
+    <span>⌂</span>Home
+  </button>
+  <button class="nav-item" onclick="showPage('channels',this)">
+    <span>◉</span>Channels
+  </button>
+  <button class="nav-item upload-nav" onclick="showPage('upload',this)">
+    <span>＋</span>Upload
+  </button>
+  <button class="nav-item" onclick="showPage('categories',this)">
+    <span>▦</span>Categories
+  </button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
